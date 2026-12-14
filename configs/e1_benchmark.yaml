@@ -1,0 +1,5 @@
+experiment: e1_benchmark
+model: {g: 1.0, error: coupling_only, Delta: 0.05}
+grid_points: 201          # dg/g grid over [-Delta, Delta]
+mc_samples: 100000        # Monte Carlo check of the ensemble mean
+seed: 0

@@ -1,0 +1,4 @@
+experiment: e3_validation
+source_runs: []           # TODO: fill with E2 run IDs once you have them
+validate: {samples: 1000, grid_points: 201}
+seed: 100

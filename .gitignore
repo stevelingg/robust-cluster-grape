@@ -1,0 +1,9 @@
+runs/*
+!runs/.gitkeep
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+figures/
+.venv/
+.pytest_cache/
+.env

@@ -1,0 +1,8 @@
+experiment: e5_chain
+model: {g: 1.0, error: coupling_only, Delta: 0.05}
+gate: analytic            # "analytic" or an E2 run ID
+N_values: [3, 4, 6, 8, 10, 12, 14]
+samples: 1000             # independent draws of (dg_1, ..., dg_{N-1})
+order: left_to_right      # or odd_even
+compute_J_up_to_N: 10     # paper's operator J needs the full unitary
+seed: 200
