@@ -1,9 +1,9 @@
 experiment: e2_grape_T_scan
-model: {g: 1.0, error: coupling_only, Delta: 0.05}
+model: {g: 1.0, error: coupling_only, delta: 0.05}
 controls: [X1, X2, Z1, Z2]
 T_over_Tg: 3              # overwritten by the sweep below
 bins_per_Tg: 10           # M = bins_per_Tg * T_over_Tg
-ensemble: {S: 60, redraw_every: 50, validate: 1000}
+ensemble: {S: 60, redraw_every: 0, validate: 1000}
 optimiser: {method: L-BFGS-B, maxiter: 2000, u_max: null}
 init: {kind: analytic_plus_noise, noise: 0.3}
 seed: 0

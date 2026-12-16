@@ -40,10 +40,14 @@ def test_ideal_chain_gives_ground_state_of_HC(n):
     assert np.isclose(np.vdot(psi, core.cluster_hamiltonian(n) @ psi).real, -n)
 
 
-def test_ideal_chain_has_zero_invariant_infidelity():
-    n = 4
-    assert abs(core.invariant_infidelity([core.target_gate()] * (n - 1), n)) < 1e-12
+def test_state_infidelity():
+    zero = np.array([1, 0], dtype=complex)
+    one = np.array([0, 1], dtype=complex)
 
+    assert np.isclose(core.state_infidelity(zero, zero), 0)
+    assert np.isclose(core.state_infidelity(zero, one), 1)
+    assert np.isclose(core.state_infidelity(zero, 1j * zero), 0)
+    
 
 def test_apply_two_qubit_matches_dense_kron():
     n, j = 4, 1

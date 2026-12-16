@@ -27,8 +27,8 @@ class GateProblem:
         return self.T / self.M
 
 
-def sample_errors(rng: np.random.Generator, S: int, Delta: float, g: float) -> np.ndarray:
-    """S static coupling errors dg^(s) ~ U(-Delta g, Delta g).  TODO"""
+def sample_errors(rng: np.random.Generator, S: int, delta: float, g: float) -> np.ndarray:
+    """S static coupling errors dg^(s) ~ U(-delta g, delta g).  TODO"""
     raise NotImplementedError
 
 
@@ -63,7 +63,7 @@ def initial_controls(problem: GateProblem, rng: np.random.Generator, kind: str, 
 
 
 def optimise(problem: GateProblem, u0: np.ndarray, rng: np.random.Generator,
-             S: int, Delta: float, redraw_every: int, maxiter: int, method: str = "L-BFGS-B",
+             S: int, delta: float, redraw_every: int, maxiter: int, method: str = "L-BFGS-B",
              callback=None) -> dict:
     """Minimise Jbar, redrawing the ensemble every `redraw_every` iterations (as in the paper).
 

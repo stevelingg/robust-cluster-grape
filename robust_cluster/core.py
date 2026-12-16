@@ -67,14 +67,14 @@ def analytic_infidelity(dg_over_g):
     return np.sin((np.pi/4) * (dg_over_g))**2
 
 
-def analytic_ensemble_infidelity(Delta: float) -> float:
+def analytic_ensemble_infidelity(delta: float) -> float:
     """
-    Mean of J0 over dg/g ~ U(-Delta, Delta).
+    Mean of J0 over dg/g ~ U(-delta, delta).
     """
-    if Delta == 0:
+    if delta == 0:
         return 0.0
     
-    return 0.5 - np.sin(np.pi*Delta/2)/(np.pi*Delta)
+    return 0.5 - np.sin(np.pi*delta/2)/(np.pi*delta)
 
 
 def gate_infidelity(U: np.ndarray, V: np.ndarray) -> float:
@@ -115,14 +115,14 @@ def cluster_hamiltonian(n: int) -> np.ndarray:
     """
     H_C = sum_j K_j.
     """
-    return sum(cluster_stabilisers())
+    return sum(cluster_stabilisers(n))
 
 
 def initial_state(n: int) -> np.ndarray:
     """
     |1>^n as a vector of length 2^n.
     """
-    product_state = np.zeroes(2**n, dtype=complex)
+    product_state = np.zeros(2**n, dtype=complex)
     product_state[-1] = 1
     return product_state
 

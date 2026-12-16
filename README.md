@@ -37,4 +37,5 @@ The run ID is a hash of the config, so an identical config is detected as a reru
 | E2 | e2_grape_T_scan.yaml   | Best robust gate infidelity vs gate time T            |
 | E3 | e3_validation.yaml     | Mean / worst case on fresh samples vs benchmark       |
 | E4 | e4_bounds_bins.yaml    | Sensitivity to amplitude cap and bins per T_g         |
-| E5 | e5_chain.yaml          | State infidelity and J vs N, compared with the paper  |
+| E5 | e5_chain.yaml          | Cluster-state infidelity vs N for analytical and
+GRAPE-optimised gates, with comparison against RIQC.  |

@@ -1,4 +1,5 @@
-"""Run provenance: every run gets a folder that says exactly how it was made.
+"""
+Run provenance: every run gets a folder that says exactly how it was made.
 
     runs/<experiment>/<run_id>/
         config.yaml    the config as run (after defaults)
@@ -37,7 +38,9 @@ def load_config(path: str | Path) -> dict:
 
 
 def run_id(config: dict, length: int = 10) -> str:
-    """Hash of the canonical JSON of the config (key order does not matter)."""
+    """
+    Hash of the canonical JSON of the config (key order does not matter).
+    """
     canon = json.dumps(config, sort_keys=True, separators=(",", ":"), default=str)
     return hashlib.sha256(canon.encode()).hexdigest()[:length]
 
@@ -76,7 +79,8 @@ def environment() -> dict:
 
 # --------------------------------------------------------------------------- seeds
 def seed_streams(master_seed: int, names: list[str]) -> dict[str, np.random.Generator]:
-    """Independent RNG streams from one master seed (NumPy SeedSequence.spawn).
+    """
+    Independent RNG streams from one master seed (NumPy SeedSequence.spawn).
 
     Use one stream per source of randomness, e.g.
         rngs = seed_streams(cfg["seed"], ["init", "train", "validate"])
@@ -88,7 +92,8 @@ def seed_streams(master_seed: int, names: list[str]) -> dict[str, np.random.Gene
 
 # --------------------------------------------------------------------------- run folder
 class Run:
-    """Context manager around one run.
+    """
+    Context manager around one run.
 
         with Run(cfg, allow_dirty=False) as run:
             ...
@@ -186,7 +191,9 @@ class Run:
 
 # --------------------------------------------------------------------------- reading runs back
 def load_run(path: str | Path) -> dict:
-    """Everything in a run folder as one dict (for analysis scripts)."""
+    """
+    Everything in a run folder as one dict (for analysis scripts).
+    """
     p = Path(path)
     out = {"path": p, "config": load_config(p / "config.yaml"),
            "meta": json.loads((p / "meta.json").read_text())}
@@ -198,8 +205,10 @@ def load_run(path: str | Path) -> dict:
 
 
 def find_runs(experiment: str, runs_dir: Path = RUNS_DIR, status: str = "finished", **match) -> list[dict]:
-    """All runs of an experiment whose config matches `match` on top-level keys,
-    e.g. find_runs("e2_grape_T_scan", T_over_Tg=3)."""
+    """
+    All runs of an experiment whose config matches `match` on top-level keys,
+    e.g. find_runs("e2_grape_T_scan", T_over_Tg=3).
+    """
     found = []
     for meta in sorted((Path(runs_dir) / experiment).glob("*/meta.json")):
         run = load_run(meta.parent)
@@ -211,8 +220,10 @@ def find_runs(experiment: str, runs_dir: Path = RUNS_DIR, status: str = "finishe
 
 
 def stamp_figure(fig, run_ids: list[str], note: str = "") -> None:
-    """Record provenance on a matplotlib figure (saved into PNG/PDF metadata)
-    and in a small footer, so every figure points back to its runs."""
+    """
+    Record provenance on a matplotlib figure (saved into PNG/PDF metadata)
+    and in a small footer, so every figure points back to its runs.
+    """
     git = git_state()
     text = f"runs: {', '.join(run_ids)} | analysis commit: {(git['commit'] or 'none')[:10]}"
     text += " (dirty)" if git["dirty"] else ""
@@ -221,7 +232,9 @@ def stamp_figure(fig, run_ids: list[str], note: str = "") -> None:
 
 
 def save_figure(fig, path: str | Path, **kwargs) -> None:
-    """fig.savefig with the provenance stamped into the file metadata."""
+    """
+    fig.savefig with the provenance stamped into the file metadata.
+    """
     prov = getattr(fig, "_provenance", {})
     suffix = str(path).rsplit(".", 1)[-1].lower()
     key = {"png": "Description", "pdf": "Subject"}.get(suffix)
