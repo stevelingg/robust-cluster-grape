@@ -156,21 +156,27 @@ class Run:
 
     # -- outputs
     def save_arrays(self, **arrays) -> None:
-        """Write results.npz (merges with arrays already saved in this run)."""
+        """
+        Write results.npz (merges with arrays already saved in this run).
+        """
         f = self.path / "results.npz"
         existing = dict(np.load(f)) if f.exists() else {}
         existing.update({k: np.asarray(v) for k, v in arrays.items()})
         np.savez_compressed(f, **existing)
 
     def save_summary(self, **values) -> None:
-        """Write summary.json (headline scalars, JSON-serialisable)."""
+        """
+        Write summary.json (headline scalars, JSON-serialisable).
+        """
         f = self.path / "summary.json"
         summ = json.loads(f.read_text()) if f.exists() else {}
         summ.update({k: _jsonable(v) for k, v in values.items()})
         f.write_text(json.dumps(summ, indent=2))
 
     def add_meta(self, **values) -> None:
-        """Extra metadata, e.g. diagnostics such as max unitarity error."""
+        """
+        Extra metadata, e.g. diagnostics such as max unitarity error.
+        """
         self.meta.update({k: _jsonable(v) for k, v in values.items()})
         self._write_meta()
 

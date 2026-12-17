@@ -1,5 +1,7 @@
-"""Checks for grape.py: the gradient must match finite differences, and the
-analytic pulse must reproduce the benchmark."""
+"""
+Checks for grape.py: the gradient must match finite differences, and the
+analytic pulse must reproduce the benchmark.
+"""
 import numpy as np
 
 from robust_cluster import core

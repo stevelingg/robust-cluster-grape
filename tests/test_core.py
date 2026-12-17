@@ -1,5 +1,6 @@
-"""Analytic checks for core.py.  These fail with NotImplementedError until you
-implement the stubs; they are the spec.  Tolerances are deliberately tight."""
+"""
+Analytic checks for core.py.
+"""
 import numpy as np
 import pytest
 from scipy.linalg import expm

@@ -1,4 +1,3 @@
-"""The provenance helper is implemented, so these pass now."""
 import json
 
 import numpy as np

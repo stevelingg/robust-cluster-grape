@@ -1,4 +1,5 @@
-"""Template for every figure: read runs, plot, stamp provenance, save.
+"""
+Template for every figure: read runs, plot, stamp provenance, save.
 
     python analysis/plot_template.py
 """
